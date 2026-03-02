@@ -63,15 +63,6 @@ SOFTWARE.
 ]]--
 
 -- Types.
-export type Connection = {
-	Signal: Signal,
-	Connected: boolean,
-	Disconnect: typeof(
-		-- Removes the connection from the signal.
-		-- <strong>The connection's data remains.</strong>
-		function(connection: Connection) end
-	)
-}
 export type Signal<Parameters...> = {
 	Connect: typeof(
 		-- Connects a function.
@@ -102,6 +93,17 @@ export type Signal<Parameters...> = {
 		function(signal: Signal<Parameters...>) end
 	)
 }
+
+export type Connection = {
+	Signal: Signal,
+	Connected: boolean,
+	Disconnect: typeof(
+		-- Removes the connection from the signal.
+		-- <strong>The connection's data remains.</strong>
+		function(connection: Connection) end
+	)
+}
+
 type CreateSignal = typeof(
 	-- Creates a new signal.
 	function(): Signal end
